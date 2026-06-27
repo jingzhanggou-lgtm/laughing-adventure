@@ -1,350 +1,855 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>销售精英训练营</title>
-  <link rel="stylesheet" href="style.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>微信豆投放实战课程</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background: #0a0a1a; color: #fff; overflow: hidden; }
+
+  .slide { display: none; width: 100vw; height: 100vh; position: relative; flex-direction: column; justify-content: center; align-items: center; padding: 60px; }
+  .slide.active { display: flex; }
+
+  .slide-cover { background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); }
+  .slide-section { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+  .slide-content { background: linear-gradient(135deg, #0d1117, #161b22); }
+  .slide-data { background: linear-gradient(135deg, #0f1923, #1a2a1f); }
+  .slide-highlight { background: linear-gradient(135deg, #1a0533, #2d0b6b); }
+
+  .accent-bar { width: 60px; height: 5px; background: linear-gradient(90deg, #7c3aed, #06b6d4); border-radius: 3px; margin-bottom: 20px; }
+  .accent-bar-center { margin: 0 auto 20px; }
+
+  .slide-num { position: absolute; bottom: 30px; right: 40px; font-size: 13px; color: rgba(255,255,255,0.25); letter-spacing: 2px; }
+  .chapter-tag { display: inline-block; background: rgba(124,58,237,0.25); border: 1px solid rgba(124,58,237,0.5); color: #a78bfa; font-size: 13px; padding: 4px 14px; border-radius: 20px; margin-bottom: 20px; letter-spacing: 1px; }
+  .main-title { font-size: 52px; font-weight: 800; line-height: 1.2; text-align: center; background: linear-gradient(135deg, #fff 0%, #a78bfa 50%, #06b6d4 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
+  .sub-title { font-size: 20px; color: rgba(255,255,255,0.55); text-align: center; line-height: 1.6; }
+  .section-title { font-size: 40px; font-weight: 700; margin-bottom: 12px; }
+  .section-sub { font-size: 18px; color: rgba(255,255,255,0.5); margin-bottom: 40px; }
+  .h2 { font-size: 32px; font-weight: 700; margin-bottom: 24px; }
+  .h3 { font-size: 20px; font-weight: 600; margin-bottom: 12px; color: #a78bfa; }
+
+  .full-center { text-align: center; max-width: 900px; }
+  .content-wrap { width: 100%; max-width: 1100px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 100%; max-width: 1100px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; width: 100%; max-width: 1100px; }
+
+  .card { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 28px; }
+  .card-purple { border-color: rgba(124,58,237,0.4); background: rgba(124,58,237,0.08); }
+  .card-cyan { border-color: rgba(6,182,212,0.4); background: rgba(6,182,212,0.08); }
+  .card-green { border-color: rgba(16,185,129,0.4); background: rgba(16,185,129,0.08); }
+  .card-orange { border-color: rgba(245,158,11,0.4); background: rgba(245,158,11,0.08); }
+
+  ul.styled { list-style: none; }
+  ul.styled li { padding: 8px 0 8px 24px; position: relative; font-size: 16px; line-height: 1.6; color: rgba(255,255,255,0.85); border-bottom: 1px solid rgba(255,255,255,0.05); }
+  ul.styled li:last-child { border-bottom: none; }
+  ul.styled li::before { content: '▸'; position: absolute; left: 0; color: #7c3aed; }
+  ul.styled.cyan li::before { color: #06b6d4; }
+  ul.styled.green li::before { color: #10b981; }
+
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+  .badge-purple { background: rgba(124,58,237,0.3); color: #c4b5fd; border: 1px solid rgba(124,58,237,0.5); }
+  .badge-cyan { background: rgba(6,182,212,0.3); color: #67e8f9; border: 1px solid rgba(6,182,212,0.5); }
+  .badge-green { background: rgba(16,185,129,0.3); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.5); }
+  .badge-orange { background: rgba(245,158,11,0.3); color: #fcd34d; border: 1px solid rgba(245,158,11,0.5); }
+  .badge-red { background: rgba(239,68,68,0.3); color: #fca5a5; border: 1px solid rgba(239,68,68,0.5); }
+
+  .stat-box { text-align: center; padding: 24px; }
+  .stat-num { font-size: 48px; font-weight: 800; background: linear-gradient(135deg, #a78bfa, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; line-height: 1; }
+  .stat-label { font-size: 14px; color: rgba(255,255,255,0.5); margin-top: 8px; }
+
+  .flow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .flow-item { background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.5); border-radius: 10px; padding: 10px 18px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .flow-arrow { color: #7c3aed; font-size: 20px; }
+  .flow.cyan .flow-item { background: rgba(6,182,212,0.2); border-color: rgba(6,182,212,0.5); }
+  .flow.cyan .flow-arrow { color: #06b6d4; }
+
+  .compare { width: 100%; border-collapse: collapse; font-size: 15px; }
+  .compare th { background: rgba(124,58,237,0.3); padding: 12px 16px; text-align: left; font-size: 14px; color: #c4b5fd; border-bottom: 1px solid rgba(124,58,237,0.3); }
+  .compare td { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.8); }
+  .compare tr:last-child td { border-bottom: none; }
+
+  .a5-row { display: flex; gap: 12px; align-items: stretch; width: 100%; }
+  .a5-item { flex: 1; border-radius: 12px; padding: 16px 12px; text-align: center; border: 1px solid; }
+  .a5-item .a-label { font-size: 28px; font-weight: 800; margin-bottom: 6px; }
+  .a5-item .a-name { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+  .a5-item .a-desc { font-size: 11px; color: rgba(255,255,255,0.6); line-height: 1.4; }
+  .a5-a1 { background: rgba(124,58,237,0.15); border-color: rgba(124,58,237,0.5); }
+  .a5-a1 .a-label { color: #a78bfa; }
+  .a5-a2 { background: rgba(6,182,212,0.15); border-color: rgba(6,182,212,0.5); }
+  .a5-a2 .a-label { color: #67e8f9; }
+  .a5-a3 { background: rgba(16,185,129,0.15); border-color: rgba(16,185,129,0.5); }
+  .a5-a3 .a-label { color: #6ee7b7; }
+  .a5-a4 { background: rgba(245,158,11,0.15); border-color: rgba(245,158,11,0.5); }
+  .a5-a4 .a-label { color: #fcd34d; }
+  .a5-a5 { background: rgba(239,68,68,0.15); border-color: rgba(239,68,68,0.5); }
+  .a5-a5 .a-label { color: #fca5a5; }
+
+  .quote { border-left: 4px solid #7c3aed; padding: 16px 20px; background: rgba(124,58,237,0.08); border-radius: 0 12px 12px 0; font-size: 17px; line-height: 1.7; color: rgba(255,255,255,0.85); font-style: italic; }
+
+  .nav { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 100; }
+  .nav button { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 10px 24px; border-radius: 30px; cursor: pointer; font-size: 14px; transition: all 0.2s; backdrop-filter: blur(10px); }
+  .nav button:hover { background: rgba(124,58,237,0.5); border-color: #7c3aed; }
+  .progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(90deg, #7c3aed, #06b6d4); transition: width 0.3s; z-index: 100; }
+
+  .icon-row { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+  .icon-circle { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .icon-circle.purple { background: rgba(124,58,237,0.3); }
+  .icon-circle.cyan { background: rgba(6,182,212,0.3); }
+  .icon-circle.green { background: rgba(16,185,129,0.3); }
+
+  .highlight-text { color: #a78bfa; font-weight: 700; }
+  .highlight-cyan { color: #67e8f9; font-weight: 700; }
+  .highlight-green { color: #6ee7b7; font-weight: 700; }
+
+  .divider { width: 100%; height: 1px; background: rgba(255,255,255,0.08); margin: 16px 0; }
+
+  .profile { display: flex; gap: 40px; align-items: center; max-width: 900px; }
+  .avatar { width: 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #7c3aed, #06b6d4); display: flex; align-items: center; justify-content: center; font-size: 48px; flex-shrink: 0; }
+  .profile-info .name { font-size: 36px; font-weight: 800; margin-bottom: 8px; }
+  .profile-info .title { color: #a78bfa; font-size: 16px; margin-bottom: 16px; }
+
+  .tag-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12); padding: 5px 14px; border-radius: 20px; font-size: 13px; color: rgba(255,255,255,0.7); }
+
+  .num-list { list-style: none; counter-reset: num; }
+  .num-list li { counter-increment: num; padding: 10px 0 10px 40px; position: relative; font-size: 15px; color: rgba(255,255,255,0.85); line-height: 1.6; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .num-list li:last-child { border-bottom: none; }
+  .num-list li::before { content: counter(num); position: absolute; left: 0; top: 10px; width: 26px; height: 26px; background: linear-gradient(135deg, #7c3aed, #06b6d4); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #fff; }
+
+  .mini-tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-left: 6px; vertical-align: middle; }
+  .mini-tag.tip { background: rgba(16,185,129,0.3); color: #6ee7b7; }
+
+  .warn-box { background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); border-radius: 12px; padding: 16px 20px; margin-top: 16px; font-size: 14px; color: rgba(255,255,255,0.75); }
+  .warn-box strong { color: #fcd34d; }
+</style>
 </head>
 <body>
-  <nav class="navbar">
-    <div class="nav-brand">🏆 销售精英训练营</div>
-    <div class="nav-links">
-      <a href="#overview">课程概览</a>
-      <a href="#modules">课程模块</a>
-      <a href="#instructor">讲师介绍</a>
-      <a href="#enroll">立即报名</a>
-    </div>
-  </nav>
 
-  <!-- Hero Section -->
-  <section class="hero">
-    <div class="hero-content">
-      <div class="badge">🔥 限时优惠 · 仅剩50个名额</div>
-      <h1>从零到年薪百万<br/>销售精英系统课</h1>
-      <p class="hero-sub">掌握顶级销售心法 · 突破业绩瓶颈 · 打造个人销售IP</p>
-      <div class="hero-stats">
-        <div class="stat"><span class="stat-num">10,000+</span><span class="stat-label">学员已报名</span></div>
-        <div class="stat"><span class="stat-num">98%</span><span class="stat-label">业绩提升率</span></div>
-        <div class="stat"><span class="stat-num">8</span><span class="stat-label">大核心模块</span></div>
-      </div>
-      <a href="#enroll" class="btn-primary">立即报名 →</a>
-    </div>
-    <div class="hero-visual">
-      <div class="chart-card">
-        <div class="chart-label">学员平均业绩增长</div>
-        <div class="chart-bars">
-          <div class="bar-group"><div class="bar before" style="height:60px"></div><span>课前</span></div>
-          <div class="arrow-icon">→</div>
-          <div class="bar-group"><div class="bar after" style="height:160px"></div><span>课后</span></div>
-        </div>
-        <div class="chart-note">平均增长 <strong>267%</strong></div>
-      </div>
-    </div>
-  </section>
+<div class="progress" id="progress"></div>
 
-  <!-- Overview -->
-  <section id="overview" class="overview">
-    <div class="container">
-      <h2 class="section-title">这门课能给你什么？</h2>
-      <div class="pain-points">
-        <div class="pain-card">
-          <div class="pain-icon">😓</div>
-          <h3>你是否有这些困扰？</h3>
-          <ul>
-            <li>见到客户不知道说什么</li>
-            <li>被拒绝后不知道如何跟进</li>
-            <li>价格谈判总是被压价</li>
-            <li>成交率低，业绩停滞不前</li>
-            <li>不知道如何开发新客户</li>
-          </ul>
-        </div>
-        <div class="arrow-large">→</div>
-        <div class="gain-card">
-          <div class="gain-icon">🚀</div>
-          <h3>学完之后你将拥有</h3>
-          <ul>
-            <li>✅ 系统的销售话术框架</li>
-            <li>✅ 高效的客户开发方法</li>
-            <li>✅ 专业的价值塑造能力</li>
-            <li>✅ 不被拒绝打倒的心态</li>
-            <li>✅ 持续高业绩的销售系统</li>
-          </ul>
-        </div>
+<!-- SLIDE 1: COVER -->
+<div class="slide slide-cover active">
+  <div class="full-center">
+    <div style="font-size:52px; margin-bottom: 20px;">🎯</div>
+    <div class="main-title">微信豆投放<br>实战全攻略</div>
+    <div class="sub-title" style="margin-top:16px;">从平台选择到5A人群运营<br>一套完整的视频号付费增长体系</div>
+    <div style="margin-top:40px;" class="tag-list">
+      <span class="tag">张Sir 主讲</span>
+      <span class="tag">8年投放经验</span>
+      <span class="tag">2万+学员</span>
+      <span class="tag">视频号投流实战</span>
+    </div>
+  </div>
+  <div class="slide-num">01 / 20</div>
+</div>
+
+<!-- SLIDE 2: INSTRUCTOR -->
+<div class="slide slide-section">
+  <div class="chapter-tag">讲师介绍</div>
+  <div class="profile">
+    <div class="avatar">👨‍💼</div>
+    <div class="profile-info">
+      <div class="name">张 Sir</div>
+      <div class="title">投放实战教学 · 8年行业经验</div>
+      <div class="tag-list">
+        <span class="tag">淘系投放出身</span>
+        <span class="tag">宝尊电商市场投放经理</span>
+        <span class="tag">带团队20人</span>
+        <span class="tag">服务迪士尼/蒙牛/立华等一线大牌</span>
+        <span class="tag">全网50万粉丝</span>
+        <span class="tag">卖出1.2万份课程</span>
+        <span class="tag">培训近2万名学员</span>
       </div>
     </div>
-  </section>
+  </div>
+  <div style="max-width:900px; width:100%; margin-top:30px;">
+    <div class="quote">集两者之大成——理科生的数据敏感 + 文科生的表达能力，既能把数据分析明白，又能把底层逻辑讲清楚。</div>
+  </div>
+  <div class="slide-num">02 / 20</div>
+</div>
 
-  <!-- Modules -->
-  <section id="modules" class="modules">
-    <div class="container">
-      <h2 class="section-title">8大核心模块</h2>
-      <p class="section-sub">循序渐进，从认知到实战，全面提升你的销售能力</p>
-      <div class="modules-grid">
-        <div class="module-card" data-module="1">
-          <div class="module-num">01</div>
-          <div class="module-icon">🧠</div>
-          <h3>销售心态重塑</h3>
-          <p>建立正确的销售观，告别恐惧与焦虑，培养顶级销售必备的心理素质</p>
-          <ul class="lesson-list">
-            <li>销售冠军的思维模型</li>
-            <li>如何克服被拒绝的恐惧</li>
-            <li>目标设定与自我激励</li>
-            <li>韧性训练：失败是最好的老师</li>
-          </ul>
-          <div class="module-meta"><span>4节课</span><span>3小时</span></div>
-        </div>
-
-        <div class="module-card" data-module="2">
-          <div class="module-num">02</div>
-          <div class="module-icon">🔍</div>
-          <h3>精准客户开发</h3>
-          <p>找到最有价值的潜在客户，建立高效的客户漏斗，不再为流量发愁</p>
-          <ul class="lesson-list">
-            <li>理想客户画像（ICP）建立</li>
-            <li>多渠道获客策略</li>
-            <li>冷启动：陌生客户开发技巧</li>
-            <li>社交媒体销售（Social Selling）</li>
-          </ul>
-          <div class="module-meta"><span>5节课</span><span>4小时</span></div>
-        </div>
-
-        <div class="module-card" data-module="3">
-          <div class="module-num">03</div>
-          <div class="module-icon">💬</div>
-          <h3>销售话术体系</h3>
-          <p>掌握经过验证的销售话术，让每一次对话都有目的、有结果</p>
-          <ul class="lesson-list">
-            <li>开场白：30秒抓住注意力</li>
-            <li>SPIN提问技术</li>
-            <li>FAB价值陈述法</li>
-            <li>处理异议的黄金话术</li>
-          </ul>
-          <div class="module-meta"><span>6节课</span><span>5小时</span></div>
-        </div>
-
-        <div class="module-card" data-module="4">
-          <div class="module-num">04</div>
-          <div class="module-icon">🤝</div>
-          <h3>建立信任关系</h3>
-          <p>客户不买产品，买的是信任。学会在短时间内建立深度信任</p>
-          <ul class="lesson-list">
-            <li>首因效应与专业形象</li>
-            <li>共情与同理心销售</li>
-            <li>讲故事的艺术</li>
-            <li>长期客户关系维护</li>
-          </ul>
-          <div class="module-meta"><span>4节课</span><span>3.5小时</span></div>
-        </div>
-
-        <div class="module-card" data-module="5">
-          <div class="module-num">05</div>
-          <div class="module-icon">💰</div>
-          <h3>价值塑造与报价</h3>
-          <p>不再被价格战拖累，学会塑造高价值，让客户主动接受你的报价</p>
-          <ul class="lesson-list">
-            <li>价值 vs 价格：重新定义成本</li>
-            <li>竞品差异化策略</li>
-            <li>锚定效应与心理定价</li>
-            <li>方案呈现与价值证明</li>
-          </ul>
-          <div class="module-meta"><span>5节课</span><span>4小时</span></div>
-        </div>
-
-        <div class="module-card" data-module="6">
-          <div class="module-num">06</div>
-          <div class="module-icon">🎯</div>
-          <h3>高效成交技术</h3>
-          <p>掌握10种成交信号识别和15种成交技巧，让签单变得自然而然</p>
-          <ul class="lesson-list">
-            <li>识别购买信号</li>
-            <li>假设成交法</li>
-            <li>紧迫感与稀缺性创造</li>
-            <li>如何优雅地要求签单</li>
-          </ul>
-          <div class="module-meta"><span>6节课</span><span>5小时</span></div>
-        </div>
-
-        <div class="module-card" data-module="7">
-          <div class="module-num">07</div>
-          <div class="module-icon">📊</div>
-          <h3>销售数据管理</h3>
-          <p>用数据驱动决策，建立可预测的销售漏斗，科学管理业绩</p>
-          <ul class="lesson-list">
-            <li>CRM工具使用与管理</li>
-            <li>销售漏斗分析</li>
-            <li>关键指标（KPI）追踪</li>
-            <li>销售预测与目标拆解</li>
-          </ul>
-          <div class="module-meta"><span>4节课</span><span>3小时</span></div>
-        </div>
-
-        <div class="module-card" data-module="8">
-          <div class="module-num">08</div>
-          <div class="module-icon">🌟</div>
-          <h3>个人销售IP打造</h3>
-          <p>在社交媒体时代，建立个人品牌，让客户主动找上门来</p>
-          <ul class="lesson-list">
-            <li>个人品牌定位策略</li>
-            <li>内容营销与私域流量</li>
-            <li>口碑裂变与转介绍体系</li>
-            <li>从销售员到销售顾问的跨越</li>
-          </ul>
-          <div class="module-meta"><span>5节课</span><span>4小时</span></div>
-        </div>
+<!-- SLIDE 3: WHY WECHAT VIDEO -->
+<div class="slide slide-content">
+  <div class="content-wrap">
+    <div class="chapter-tag">背景 · 为什么转向视频号</div>
+    <div class="h2">抖音环境恶化，视频号红利正当时</div>
+    <div class="two-col">
+      <div class="card" style="border-color:rgba(239,68,68,0.4); background:rgba(239,68,68,0.07);">
+        <div class="h3" style="color:#fca5a5;">❌ 抖音的问题</div>
+        <ul class="styled">
+          <li>审核规则莫名其妙，内容频繁被判违规</li>
+          <li>老账号流量锁死：粉丝播放占比高达 <strong style="color:#fca5a5;">98%</strong></li>
+          <li>健康账号粉丝播放应在30-60%，优质账号&lt;30%</li>
+          <li>重发爆款、投DOU+拉新效果极差</li>
+          <li>继续玩抖音 = 重新起号，代价极高</li>
+        </ul>
+      </div>
+      <div class="card card-green">
+        <div class="h3" style="color:#6ee7b7;">✅ 视频号的机会</div>
+        <ul class="styled green">
+          <li>同一内容在视频号几乎不违规</li>
+          <li>投放CPM约 <strong style="color:#6ee7b7;">50元</strong> 起，抖音约100元</li>
+          <li>投放方法正确，<strong style="color:#6ee7b7;">几乎每笔都能撬动自然流量</strong></li>
+          <li>用户停留时长平均是抖音的 <strong style="color:#6ee7b7;">2-4倍</strong></li>
+          <li>26-40岁用户占比超80%，综合付费率更强</li>
+        </ul>
       </div>
     </div>
-  </section>
+  </div>
+  <div class="slide-num">03 / 20</div>
+</div>
 
-  <!-- Instructor -->
-  <section id="instructor" class="instructor">
-    <div class="container">
-      <h2 class="section-title">讲师介绍</h2>
-      <div class="instructor-card">
-        <div class="instructor-avatar">👨‍💼</div>
-        <div class="instructor-info">
-          <h3>张峰 · 首席销售教练</h3>
-          <div class="instructor-tags">
-            <span>前阿里巴巴销售总监</span>
-            <span>15年销售实战经验</span>
-            <span>累计培训10万+销售人员</span>
+<!-- SLIDE 4: PLATFORM DATA -->
+<div class="slide slide-data">
+  <div class="content-wrap">
+    <div class="chapter-tag">数据对比</div>
+    <div class="h2">三平台用户停留时长实测对比</div>
+    <div class="three-col">
+      <div class="card" style="text-align:center;">
+        <div style="font-size:14px; color:rgba(255,255,255,0.5); margin-bottom:16px;">同一条视频 · 案例一</div>
+        <div style="display:flex; justify-content:space-around;">
+          <div class="stat-box">
+            <div style="font-size:36px; font-weight:800; color:#fca5a5; line-height:1;">7s</div>
+            <div class="stat-label">抖音</div>
           </div>
-          <p>曾连续5年获得全国销售冠军，带领团队年销售额突破10亿。2015年转型销售培训行业，先后服务华为、腾讯、字节跳动等500强企业，帮助超过10万名销售人员提升业绩。</p>
-          <div class="instructor-achievements">
-            <div class="achievement"><span class="ach-num">5次</span><span class="ach-label">全国销售冠军</span></div>
-            <div class="achievement"><span class="ach-num">10亿+</span><span class="ach-label">带队年销售额</span></div>
-            <div class="achievement"><span class="ach-num">100+</span><span class="ach-label">服务企业</span></div>
+          <div class="stat-box">
+            <div class="stat-num" style="font-size:36px;">28s</div>
+            <div class="stat-label">视频号</div>
           </div>
         </div>
+        <div class="badge badge-purple" style="margin-top:8px;">视频号是抖音的 4×</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:14px; color:rgba(255,255,255,0.5); margin-bottom:16px;">同一条视频 · 案例二</div>
+        <div style="display:flex; justify-content:space-around;">
+          <div class="stat-box">
+            <div style="font-size:36px; font-weight:800; color:#fca5a5; line-height:1;">22s</div>
+            <div class="stat-label">抖音</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="font-size:36px;">65s</div>
+            <div class="stat-label">视频号</div>
+          </div>
+        </div>
+        <div class="badge badge-purple" style="margin-top:8px;">视频号是抖音的 3×</div>
+      </div>
+      <div class="card" style="text-align:center;">
+        <div style="font-size:14px; color:rgba(255,255,255,0.5); margin-bottom:16px;">同一条视频 · 案例三</div>
+        <div style="display:flex; justify-content:space-around;">
+          <div class="stat-box">
+            <div style="font-size:36px; font-weight:800; color:#fca5a5; line-height:1;">15s</div>
+            <div class="stat-label">抖音</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num" style="font-size:36px;">32s</div>
+            <div class="stat-label">视频号</div>
+          </div>
+        </div>
+        <div class="badge badge-purple" style="margin-top:8px;">视频号是抖音的 2×</div>
       </div>
     </div>
-  </section>
+    <div class="card" style="margin-top:24px; text-align:center; padding:16px;">
+      <div style="font-size:15px; color:rgba(255,255,255,0.7);">核心原理：<span class="highlight-text">用户给你贡献的注意力时长越长 → 信任程度越高 → 付费意愿越强 → 转化率越高</span></div>
+      <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-top:8px;">流量不是有限资源，每个人的注意力才是有限资源</div>
+    </div>
+  </div>
+  <div class="slide-num">04 / 20</div>
+</div>
 
-  <!-- Testimonials -->
-  <section class="testimonials">
-    <div class="container">
-      <h2 class="section-title">学员真实反馈</h2>
-      <div class="testimonials-grid">
-        <div class="testimonial-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p>"参加这门课之前，我每个月业绩只有2万，学完之后第一个月就做到了8万，现在稳定在15万以上。最大的收获是改变了我对销售的认知。"</p>
-          <div class="reviewer"><span class="reviewer-avatar">👩</span><span>李小燕 · 保险销售 · 月入15万+</span></div>
+<!-- SLIDE 5: SECTION BREAK -->
+<div class="slide slide-highlight">
+  <div class="full-center">
+    <div class="accent-bar accent-bar-center"></div>
+    <div style="font-size:16px; color:#a78bfa; letter-spacing:3px; margin-bottom:16px;">CHAPTER 01</div>
+    <div class="section-title" style="font-size:44px; font-weight:800;">免费流量 vs 付费流量</div>
+    <div class="section-sub">搞清楚自己的赛道，才能选对打法</div>
+  </div>
+  <div class="slide-num">05 / 20</div>
+</div>
+
+<!-- SLIDE 6: FREE TRAFFIC PRINCIPLE -->
+<div class="slide slide-content">
+  <div class="content-wrap">
+    <div class="chapter-tag">免费流量 · 推流原理</div>
+    <div class="h2">平台推流机制：赛马制</div>
+    <div class="two-col">
+      <div>
+        <div class="card card-purple" style="margin-bottom:20px;">
+          <div class="h3">📊 叠加推荐原理</div>
+          <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-start;">
+            <div class="flow-item">发布作品 → 初始流量 200-500</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-item">平台检测停留/点赞/评论数据</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-item">与同标签作品赛马比拼</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-item">赛马胜出 → 2000 → 5000 → 更多</div>
+          </div>
         </div>
-        <div class="testimonial-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p>"做了5年销售，一直徘徊在中等水平。这门课的SPIN提问法让我彻底打通了销售的任督二脉，现在我是公司排名第一的销售。"</p>
-          <div class="reviewer"><span class="reviewer-avatar">👨</span><span>王建国 · B2B软件销售 · 年度No.1</span></div>
+        <div class="warn-box">
+          <strong>常见误区：</strong>没有固定"过线标准"！平台看的是<strong>相对排名</strong>，不是绝对数据。不要纠结"我的数据这么好为什么不推流"。
         </div>
-        <div class="testimonial-card">
-          <div class="stars">⭐⭐⭐⭐⭐</div>
-          <p>"之前最怕被客户拒绝，听了心态那个模块之后豁然开朗。现在我把拒绝当成成交的开始，成交率提升了3倍，太感谢了！"</p>
-          <div class="reviewer"><span class="reviewer-avatar">👩</span><span>陈美玲 · 房产经纪人 · 月均成交5套</span></div>
+      </div>
+      <div>
+        <div class="card card-cyan">
+          <div class="h3" style="color:#67e8f9;">🎯 核心关键问题</div>
+          <div style="font-size:15px; color:rgba(255,255,255,0.8); line-height:1.8; margin-bottom:16px;">如何让<span class="highlight-cyan">更多的用户</span>喜欢和看完我的作品，并留下互动行为？</div>
+          <div class="divider"></div>
+          <div class="h3" style="color:#67e8f9; margin-top:16px;">两个选题的对比</div>
+          <table class="compare">
+            <tr><th>选题</th><th>受众</th><th>结果</th></tr>
+            <tr>
+              <td>汽车涡轮增压器的工作压力</td>
+              <td style="color:#fca5a5;">极少数</td>
+              <td style="color:#fca5a5;">流量低</td>
+            </tr>
+            <tr>
+              <td>中国13亿人多少月收入&lt;5000？</td>
+              <td style="color:#6ee7b7;">绝大多数</td>
+              <td style="color:#6ee7b7;">流量高</td>
+            </tr>
+          </table>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+  <div class="slide-num">06 / 20</div>
+</div>
 
-  <!-- Pricing / Enroll -->
-  <section id="enroll" class="pricing">
-    <div class="container">
-      <h2 class="section-title">选择你的学习方案</h2>
-      <div class="pricing-grid">
-        <div class="price-card">
-          <div class="price-tier">基础版</div>
-          <div class="price-amount"><span class="currency">¥</span>999</div>
-          <div class="price-original">原价 ¥1,999</div>
-          <ul class="price-features">
-            <li>✅ 8大模块视频课程</li>
-            <li>✅ 配套学习手册</li>
-            <li>✅ 学员交流社群</li>
-            <li>✅ 永久回看权限</li>
-            <li class="disabled">❌ 1v1 辅导</li>
-            <li class="disabled">❌ 实战训练营</li>
+<!-- SLIDE 7: FREE VS PAID -->
+<div class="slide slide-content">
+  <div class="content-wrap">
+    <div class="chapter-tag">免费流量 vs 付费流量</div>
+    <div class="h2">哪种赛道适合哪种打法？</div>
+    <div class="two-col">
+      <div class="card card-green">
+        <div class="h3" style="color:#6ee7b7;">🆓 适合免费流量的赛道</div>
+        <div style="font-size:14px; color:rgba(255,255,255,0.55); margin-bottom:14px;">大众化、受众广泛的内容</div>
+        <div class="tag-list">
+          <span class="tag">美食</span><span class="tag">旅游</span><span class="tag">游戏</span>
+          <span class="tag">情感</span><span class="tag">法律</span><span class="tag">减肥</span>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:14px; color:rgba(255,255,255,0.7); line-height:1.6;">这些内容大部分用户都爱看，与自己生活高度相关，平台容易给到免费流量。</div>
+      </div>
+      <div class="card card-orange">
+        <div class="h3" style="color:#fcd34d;">💰 适合付费流量的赛道</div>
+        <div style="font-size:14px; color:rgba(255,255,255,0.55); margin-bottom:14px;">垂直细分、受众较窄的行业</div>
+        <div class="tag-list">
+          <span class="tag">美业培训</span><span class="tag">汽车维修</span>
+          <span class="tag">机床设备</span><span class="tag">B2B行业</span>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:14px; color:rgba(255,255,255,0.7); line-height:1.6;">受众人群少，平台推100人99人划走。但内容精准，付费筛选后转化率更高。</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px; background:rgba(124,58,237,0.1); border-color:rgba(124,58,237,0.3);">
+      <div style="font-size:15px; line-height:1.7; color:rgba(255,255,255,0.8);">💡 <strong style="color:#a78bfa;">垂类行业想吃免费流量：</strong>把选题入口做大，聚焦目标<span class="highlight-text">人群</span>而不只是行业话题，先打开流量池，再从中筛选精准客户。</div>
+    </div>
+  </div>
+  <div class="slide-num">07 / 20</div>
+</div>
+
+<!-- SLIDE 8: SECTION BREAK - 5A -->
+<div class="slide slide-highlight">
+  <div class="full-center">
+    <div class="accent-bar accent-bar-center"></div>
+    <div style="font-size:16px; color:#a78bfa; letter-spacing:3px; margin-bottom:16px;">CHAPTER 02</div>
+    <div class="section-title" style="font-size:44px; font-weight:800;">5A 人群模型</div>
+    <div class="section-sub">读懂用户从认识你到给你付钱的完整旅程</div>
+  </div>
+  <div class="slide-num">08 / 20</div>
+</div>
+
+<!-- SLIDE 9: 5A OVERVIEW -->
+<div class="slide slide-content">
+  <div class="content-wrap">
+    <div class="chapter-tag">5A 人群 · 整体框架</div>
+    <div class="h2">用户从陌生到复购的完整路径</div>
+    <div class="a5-row" style="margin-bottom:24px;">
+      <div class="a5-item a5-a1">
+        <div class="a-label">A1</div>
+        <div class="a-name">曝光人群</div>
+        <div class="a-desc">初次看到你<br>浅层接触</div>
+      </div>
+      <div style="display:flex;align-items:center;color:rgba(255,255,255,0.3);font-size:20px;">→</div>
+      <div class="a5-item a5-a2">
+        <div class="a-label">A2</div>
+        <div class="a-name">兴趣人群</div>
+        <div class="a-desc">多次观看<br>点赞评论</div>
+      </div>
+      <div style="display:flex;align-items:center;color:rgba(255,255,255,0.3);font-size:20px;">→</div>
+      <div class="a5-item a5-a3">
+        <div class="a-label">A3</div>
+        <div class="a-name">需求人群</div>
+        <div class="a-desc">私信咨询<br>深度互动</div>
+      </div>
+      <div style="display:flex;align-items:center;color:rgba(255,255,255,0.3);font-size:20px;">→</div>
+      <div class="a5-item a5-a4">
+        <div class="a-label">A4</div>
+        <div class="a-name">购买人群</div>
+        <div class="a-desc">首次付费<br>成为客户</div>
+      </div>
+      <div style="display:flex;align-items:center;color:rgba(255,255,255,0.3);font-size:20px;">→</div>
+      <div class="a5-item a5-a5">
+        <div class="a-label">A5</div>
+        <div class="a-name">忠诚人群</div>
+        <div class="a-desc">复购推荐<br>口碑传播</div>
+      </div>
+    </div>
+    <div class="card" style="background:rgba(255,255,255,0.04);">
+      <div style="font-size:13px; color:rgba(255,255,255,0.4); margin-bottom:10px;">起源：菲利普·科特勒《营销革命4.0》→ 阿里 AIPL 模型 → 抖音5A人群体系</div>
+      <div class="quote" style="font-size:15px;">营销的本质是循序渐进的过程。越是高客单价产品，用户建立信任的周期越长。营销学七次曝光理论：一个用户至少被品牌曝光7次才会下单。</div>
+    </div>
+  </div>
+  <div class="slide-num">09 / 20</div>
+</div>
+
+<!-- SLIDE 10: 5A DEFINITIONS -->
+<div class="slide slide-content">
+  <div class="content-wrap">
+    <div class="chapter-tag">5A 人群 · 官方定义（15天内行为）</div>
+    <div class="h2">各层级行为判断标准</div>
+    <div class="two-col">
+      <div>
+        <div class="card card-purple" style="margin-bottom:16px;">
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px;">
+            <span style="font-size:28px; font-weight:800; color:#a78bfa;">A1</span>
+            <span class="badge badge-purple">曝光人群</span>
+          </div>
+          <ul class="styled" style="font-size:14px;">
+            <li>短视频观看 &lt;5次 或时长 &lt;5分钟</li>
+            <li>完播 1-3次 / 点赞 1-4次</li>
+            <li>直播进入1次或观看 &lt;10秒</li>
           </ul>
-          <a href="#" class="btn-secondary">选择基础版</a>
         </div>
-
-        <div class="price-card featured">
-          <div class="popular-badge">最受欢迎</div>
-          <div class="price-tier">进阶版</div>
-          <div class="price-amount"><span class="currency">¥</span>2,999</div>
-          <div class="price-original">原价 ¥5,999</div>
-          <ul class="price-features">
-            <li>✅ 8大模块视频课程</li>
-            <li>✅ 配套学习手册</li>
-            <li>✅ 学员交流社群</li>
-            <li>✅ 永久回看权限</li>
-            <li>✅ 每月2次 1v1 辅导</li>
-            <li>✅ 线下实战训练营（1次）</li>
+        <div class="card card-cyan" style="margin-bottom:16px;">
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px;">
+            <span style="font-size:28px; font-weight:800; color:#67e8f9;">A2</span>
+            <span class="badge badge-cyan">兴趣人群</span>
+          </div>
+          <ul class="styled cyan" style="font-size:14px;">
+            <li>主页访问 1-4次</li>
+            <li>短视频观看 5-20次 或完播 &gt;3次</li>
+            <li>点赞评论分享 ≥5次</li>
           </ul>
-          <a href="#" class="btn-primary">选择进阶版</a>
         </div>
-
-        <div class="price-card">
-          <div class="price-tier">企业版</div>
-          <div class="price-amount">定制</div>
-          <div class="price-original">适合10人以上团队</div>
-          <ul class="price-features">
-            <li>✅ 全部进阶版权益</li>
-            <li>✅ 企业定制化内容</li>
-            <li>✅ 专属企业讲师</li>
-            <li>✅ 内训上门服务</li>
-            <li>✅ 季度复盘跟进</li>
-            <li>✅ 年度效果保障</li>
+      </div>
+      <div>
+        <div class="card card-green" style="margin-bottom:16px;">
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px;">
+            <span style="font-size:28px; font-weight:800; color:#6ee7b7;">A3</span>
+            <span class="badge badge-green">需求人群</span>
+          </div>
+          <ul class="styled green" style="font-size:14px;">
+            <li>主页访问 ≥5次</li>
+            <li>私信 / 商品点击</li>
+            <li>直播进入 &gt;5次 或观看 &gt;5分钟</li>
+            <li>直播评论、送礼物、关注账号</li>
           </ul>
-          <a href="#" class="btn-secondary">联系我们</a>
         </div>
-      </div>
-
-      <div class="guarantee">
-        <div class="guarantee-icon">🛡️</div>
-        <div>
-          <strong>30天无理由退款保障</strong>
-          <p>如果学完课程没有效果，无条件退款，让你零风险学习。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="faq">
-    <div class="container">
-      <h2 class="section-title">常见问题</h2>
-      <div class="faq-list">
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">这门课适合什么样的人？<span class="faq-arrow">▼</span></div>
-          <div class="faq-a">适合所有销售相关从业者，无论是销售新人还是有多年经验的老销售。新人可以从零建立正确的销售体系，老销售可以系统梳理并突破瓶颈。</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">课程多久可以学完？<span class="faq-arrow">▼</span></div>
-          <div class="faq-a">课程总时长约32小时。建议每天学习1-2小时，大约3-4周可以完成。课程永久有效，可以随时回看复习。</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">适合什么行业的销售？<span class="faq-arrow">▼</span></div>
-          <div class="faq-a">销售的底层逻辑是相通的。本课程的方法论适用于B2B、B2C、房产、保险、教育、医疗、互联网等各类销售岗位。</div>
-        </div>
-        <div class="faq-item">
-          <div class="faq-q" onclick="toggleFaq(this)">如何获得退款？<span class="faq-arrow">▼</span></div>
-          <div class="faq-a">购课后30天内，如果你认为课程没有价值，联系客服说明情况，我们将在3个工作日内全额退款，无需任何理由。</div>
+        <div class="card card-orange">
+          <div style="display:flex; gap:12px; align-items:center; margin-bottom:12px;">
+            <span style="font-size:28px; font-weight:800; color:#fcd34d;">A4</span>
+            <span class="badge badge-orange">购买人群</span>
+            <span style="font-size:28px; font-weight:800; color:#fca5a5; margin-left:8px;">A5</span>
+            <span class="badge badge-red">忠诚人群</span>
+          </div>
+          <div style="font-size:14px; color:rgba(255,255,255,0.7); line-height:1.6;">
+            A4 = 已完成<strong style="color:#fcd34d;">首次付费</strong>的用户<br>
+            A5 = 已发生<strong style="color:#fca5a5;">复购行为</strong>的用户
+          </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+  <div class="slide-num">10 / 20</div>
+</div>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer-brand">🏆 销售精英训练营</div>
-      <p>帮助10万+销售人员突破业绩瓶颈，实现收入自由</p>
-      <div class="footer-links">
-        <a href="#">隐私政策</a>
-        <a href="#">服务条款</a>
-        <a href="#">联系我们</a>
-      </div>
-      <p class="footer-copy">© 2026 销售精英训练营. 保留所有权利.</p>
+<!-- SLIDE 11: 5A DIAGNOSIS -->
+<div class="slide slide-content">
+  <div class="content-wrap">
+    <div class="chapter-tag">5A 人群 · 问题诊断</div>
+    <div class="h2">用5A模型找到你的问题卡在哪</div>
+    <table class="compare" style="margin-top:8px;">
+      <tr>
+        <th>常见痛点</th>
+        <th>5A模型诊断</th>
+        <th>解法方向</th>
+      </tr>
+      <tr>
+        <td>视频没有流量、没人看</td>
+        <td><span class="badge badge-purple">缺A1曝光人群</span></td>
+        <td>做爆款/投流获得更多曝光</td>
+      </tr>
+      <tr>
+        <td>有流量，但没有点赞评论</td>
+        <td><span class="badge badge-purple">A1流转不到A2</span></td>
+        <td>内容价值不足，用户看了没感觉</td>
+      </tr>
+      <tr>
+        <td>有点赞，但没有客资咨询</td>
+        <td><span class="badge badge-cyan">A2流转不到A3</span></td>
+        <td>信任未建立，需求未被激活</td>
+      </tr>
+      <tr>
+        <td>有咨询，但就是不下单</td>
+        <td><span class="badge badge-green">A3流转不到A4</span></td>
+        <td>信任不足/产品说服力弱/价格门槛</td>
+      </tr>
+      <tr>
+        <td>买过一次，不再回来</td>
+        <td><span class="badge badge-orange">A4流转不到A5</span></td>
+        <td>复购机制/私域运营需要优化</td>
+      </tr>
+    </table>
+    <div class="card" style="margin-top:20px; border-color:rgba(124,58,237,0.4); background:rgba(124,58,237,0.08);">
+      <div style="font-size:15px; color:rgba(255,255,255,0.85); line-height:1.7;">⚠️ <strong style="color:#a78bfa;">关键认知：</strong>A1型内容爆了流量，不代表当天就能成交——<span class="highlight-text">用户才刚认识你</span>，先别急着要转化。不要用A4的期待来评判A1的内容。</div>
     </div>
-  </footer>
+  </div>
+  <div class="slide-num">11 / 20</div>
+</div>
 
-  <script src="app.js"></script>
+<!-- SLIDE 12: SECTION BREAK - A1 -->
+<div class="slide slide-highlight">
+  <div class="full-center">
+    <div class="accent-bar accent-bar-center"></div>
+    <div style="font-size:16px; color:#a78bfa; letter-spacing:3px; margin-bottom:16px;">CHAPTER 03</div>
+    <div class="section-title" style="font-size:44px; font-weight:800;">A1 内容策略</div>
+    <div class="section-sub">如何让更多陌生人看到你、认识你</div>
+  </div>
+  <div class="slide-num">12 / 20</div>
+</div>
+
+<!-- SLIDE 13: 3 TYPES OF TRAFFIC -->
+<div class="slide slide-content">
+  <div class="content-wrap">
+    <div class="chapter-tag">A1 内容 · 三种流量类型</div>
+    <div class="h2">泛流量 / 泛垂流量 / 垂直流量</div>
+    <div class="three-col">
+      <div class="card" style="border-color:rgba(239,68,68,0.4); background:rgba(239,68,68,0.07);">
+        <div class="h3" style="color:#fca5a5;">① 泛流量</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.55); margin-bottom:12px;">人人都爱看，不分人群</div>
+        <div class="tag-list" style="margin-bottom:12px;">
+          <span class="tag">帅哥美女</span><span class="tag">娱乐搞笑</span><span class="tag">社会新闻</span>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:13px; color:#fca5a5; line-height:1.5;">❌ 对业务变现没用<br>来的全是"看热闹的"，不会咨询你</div>
+      </div>
+      <div class="card card-cyan">
+        <div class="h3" style="color:#67e8f9;">② 泛垂流量 <span class="mini-tag tip">推荐起号</span></div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.55); margin-bottom:12px;">和用户身份标签高度相关</div>
+        <div class="tag-list" style="margin-bottom:12px;">
+          <span class="tag">月收入</span><span class="tag">年龄</span><span class="tag">性别</span>
+          <span class="tag">婚恋</span><span class="tag">体重</span><span class="tag">学历</span>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:13px; color:#67e8f9; line-height:1.5;">✅ 吸引目标人群画像<br>适合起号建模阶段</div>
+      </div>
+      <div class="card card-purple">
+        <div class="h3">③ 垂直流量</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.55); margin-bottom:12px;">行业痛点 + 用户需求</div>
+        <div class="tag-list" style="margin-bottom:12px;">
+          <span class="tag">行业知识</span><span class="tag">产品痛点</span><span class="tag">解决方案</span>
+        </div>
+        <div class="divider"></div>
+        <div style="font-size:13px; color:#a78bfa; line-height:1.5;">✅ 精准导向成交<br>既和用户有关，也和你的业务相关</div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:20px; padding:14px 20px;">
+      <div style="font-size:15px; color:rgba(255,255,255,0.8);">📌 <strong style="color:#a78bfa;">黄金公式：</strong>先用<span class="highlight-cyan">泛垂流量</span>内容给账号建模 → 吸引精准人群画像 → 再发<span class="highlight-text">垂直流量</span>内容筛选有需求的客户 → 导向成交</div>
+    </div>
+  </div>
+  <div class="slide-num">13 / 20</div>
+</div>
+
+<!-- SLIDE 14: CONTENT KEY -->
+<div class="slide slide-content">
+  <div class="content-wrap">
+    <div class="chapter-tag">A1 内容 · 核心要点</div>
+    <div class="h2">什么样的内容能获得更多曝光？</div>
+    <div class="two-col">
+      <div>
+        <div class="card card-cyan" style="margin-bottom:16px;">
+          <div class="h3" style="color:#67e8f9;">人只对和自己相关的事情感兴趣</div>
+          <div style="font-size:14px; color:rgba(255,255,255,0.7); line-height:1.7;">这些标签几乎无法改变，人们把它们当成自己的一部分：</div>
+          <div style="font-size:15px; color:#67e8f9; font-weight:600; margin:10px 0;">收入 · 年龄 · 性别 · 体重 · 学历 · 地域 · 婚恋状态</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.5);">选题里包含这些关键词 → 用户感觉"这跟我有关" → 停下来看 → 平台给流量</div>
+        </div>
+        <div class="card" style="border-color:rgba(239,68,68,0.3); background:rgba(239,68,68,0.06);">
+          <div class="h3" style="color:#fca5a5;">❌ 反面案例</div>
+          <div style="font-size:14px; color:rgba(255,255,255,0.75); line-height:1.6;">某学员做<strong style="color:#fca5a5;">高尔夫球杆</strong>，封面写"海口海甸岛的女性"<br>→ 潜在受众仅 <strong style="color:#fca5a5;">70-158人</strong>，流量几乎为零</div>
+          <div class="divider"></div>
+          <div style="font-size:13px; color:#6ee7b7;">✅ 改成："新手第一次打高尔夫，怎么选球杆才看起来像经常打的样子？"<br>→ 覆盖人群：<strong style="color:#6ee7b7;">所有没打过高尔夫的人</strong></div>
+        </div>
+      </div>
+      <div>
+        <div class="card card-purple" style="margin-bottom:16px;">
+          <div class="h3">A1 内容五大原则</div>
+          <ul class="num-list">
+            <li>选题开口要大，覆盖的人群越多越好</li>
+            <li>包含用户身份标签关键词</li>
+            <li>与用户有关 + 与你的行业有关（双关联）</li>
+            <li>激发用户的好奇心和"这跟我有关"的感觉</li>
+            <li>让更多人产生"想看下去"的欲望</li>
+          </ul>
+        </div>
+        <div class="card" style="background:rgba(16,185,129,0.08); border-color:rgba(16,185,129,0.3);">
+          <div class="h3" style="color:#6ee7b7;">💡 最快见效的方法</div>
+          <div style="font-size:14px; color:rgba(255,255,255,0.75); line-height:1.6;">找市场上被验证过的<strong style="color:#6ee7b7;">爆款选题</strong>进行翻拍或改造，保留核心关键词，做优化即可。比原创更稳，入门首选。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">14 / 20</div>
+</div>
+
+<!-- SLIDE 15: SECTION BREAK - TRUST -->
+<div class="slide slide-highlight">
+  <div class="full-center">
+    <div class="accent-bar accent-bar-center"></div>
+    <div style="font-size:16px; color:#a78bfa; letter-spacing:3px; margin-bottom:16px;">CHAPTER 04</div>
+    <div class="section-title" style="font-size:44px; font-weight:800;">信任型内容</div>
+    <div class="section-sub">把A1曝光人群转化为A2兴趣人群</div>
+  </div>
+  <div class="slide-num">15 / 20</div>
+</div>
+
+<!-- SLIDE 16: TRUST CONTENT -->
+<div class="slide slide-content">
+  <div class="content-wrap">
+    <div class="chapter-tag">信任型内容 · 核心逻辑</div>
+    <div class="h2">为什么做信任型内容，何时做？</div>
+    <div class="two-col">
+      <div>
+        <div class="card card-purple" style="margin-bottom:16px;">
+          <div class="h3">正确的内容发布顺序</div>
+          <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-start;">
+            <div class="flow-item">① 流量型内容（爆款曝光，获得A1）</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-item">② 干货型内容（展示专业价值）</div>
+            <div class="flow-arrow">↓</div>
+            <div class="flow-item">③ 信任型内容（自我介绍/背书）</div>
+          </div>
+        </div>
+        <div class="card" style="border-color:rgba(239,68,68,0.3); background:rgba(239,68,68,0.06);">
+          <div class="h3" style="color:#fca5a5;">❌ 常见错误</div>
+          <div style="font-size:14px; line-height:1.7; color:rgba(255,255,255,0.8);">新号第一条就发自我介绍</div>
+          <div class="divider"></div>
+          <div style="font-size:14px; font-style:italic; color:rgba(255,255,255,0.6);">"当我对你没有价值时，根本不关心你是谁"</div>
+        </div>
+      </div>
+      <div>
+        <div class="card card-cyan">
+          <div class="h3" style="color:#67e8f9;">信任型内容 = 两个核心要素</div>
+          <div class="icon-row">
+            <div class="icon-circle cyan">⏱</div>
+            <div>
+              <div style="font-weight:600; margin-bottom:4px; color:#67e8f9;">① 时间维度（从业年限）</div>
+              <div style="font-size:13px; color:rgba(255,255,255,0.65); line-height:1.6;">"9年投放经验" vs "9天学的投放"<br>时间长度本身就是信任状<br>长期运营 = 不会跑路的证明</div>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="icon-row">
+            <div class="icon-circle cyan">🏆</div>
+            <div>
+              <div style="font-weight:600; margin-bottom:4px; color:#67e8f9;">② 证据链素材</div>
+              <div style="font-size:13px; color:rgba(255,255,255,0.65); line-height:1.6;">行业奖项、大场讲课台账<br>培训切片、客户案例<br>被行业活动邀请的记录<br>→ 避免"口说无凭"</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">16 / 20</div>
+</div>
+
+<!-- SLIDE 17: SECONDARY EXPOSURE -->
+<div class="slide slide-content">
+  <div class="content-wrap">
+    <div class="chapter-tag">信任型内容 · 二次曝光策略</div>
+    <div class="h2">让信任型内容被更多人看到</div>
+    <div class="two-col">
+      <div>
+        <div class="card card-purple" style="margin-bottom:16px;">
+          <div class="h3">核心矛盾</div>
+          <div style="font-size:15px; color:rgba(255,255,255,0.8); line-height:1.7;">信任型内容<strong style="color:#a78bfa;">天然流量低</strong>——开口窄，只针对已认识你的用户，平台不会主动大量推荐。<br><br>解决方案：<strong style="color:#a78bfa;">主动投放，强制触达</strong></div>
+        </div>
+        <div class="card card-cyan">
+          <div class="h3" style="color:#67e8f9;">平台工具</div>
+          <table class="compare">
+            <tr><th>平台</th><th>工具</th><th>目标</th></tr>
+            <tr><td>抖音</td><td>DOU+ "推荐给粉丝"</td><td>粉丝全覆盖</td></tr>
+            <tr><td>视频号</td><td>微信豆投放对标达人</td><td>兴趣人群</td></tr>
+          </table>
+        </div>
+      </div>
+      <div>
+        <div class="card card-green" style="margin-bottom:16px;">
+          <div class="h3" style="color:#6ee7b7;">二次曝光三步走</div>
+          <ul class="num-list">
+            <li><strong style="color:#6ee7b7;">内容置顶</strong>：作为账号门面第一印象</li>
+            <li><strong style="color:#6ee7b7;">数据包装</strong>：投放提升点赞量，避免置顶只有3-5个赞的尴尬</li>
+            <li><strong style="color:#6ee7b7;">付费推粉丝</strong>：确保现有粉丝都看到过这条内容</li>
+          </ul>
+        </div>
+        <div class="card" style="background:rgba(124,58,237,0.08); border-color:rgba(124,58,237,0.3);">
+          <div class="h3">触达机制</div>
+          <div class="flow cyan" style="font-size:14px;">
+            <div class="flow-item">A1曝光人群</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">看到信任型内容</div>
+            <div class="flow-arrow">→</div>
+            <div class="flow-item">转化为A2</div>
+          </div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.5); margin-top:12px;">在用户心智中建立"时间+证据"的完整画像</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">17 / 20</div>
+</div>
+
+<!-- SLIDE 18: INDUSTRY EXAMPLES -->
+<div class="slide slide-content">
+  <div class="content-wrap">
+    <div class="chapter-tag">实战案例 · 选题开口对比</div>
+    <div class="h2">垂类行业如何把选题入口做大？</div>
+    <table class="compare">
+      <tr>
+        <th>行业</th>
+        <th style="color:#fca5a5;">❌ 太垂的选题（受众窄）</th>
+        <th style="color:#6ee7b7;">✅ 泛垂流量选题（受众宽）</th>
+      </tr>
+      <tr>
+        <td><span class="badge badge-green">大健康</span></td>
+        <td>为什么明明吃的不多，体重还降不下来？</td>
+        <td>为什么现在人越来越容易发胖？</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-orange">餐饮培训</span></td>
+        <td>为什么你按培训方法开店还是亏钱？</td>
+        <td>为什么现在开餐饮的十个有九个在硬撑？</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-purple">美业</span></td>
+        <td>为什么你的技术不差，店里还是没客人？</td>
+        <td>为什么现在变美越来越贵，女生却越来越焦虑？</td>
+      </tr>
+      <tr>
+        <td><span class="badge badge-cyan">高尔夫</span></td>
+        <td>海口海甸岛的女性高尔夫球杆推荐</td>
+        <td>新手第一次打高尔夫，怎么选球杆才像经常打的样子？</td>
+      </tr>
+    </table>
+    <div class="card" style="margin-top:20px; background:rgba(16,185,129,0.08); border-color:rgba(16,185,129,0.3);">
+      <div style="font-size:15px; color:rgba(255,255,255,0.85); line-height:1.7;">📌 <strong style="color:#6ee7b7;">规律：</strong>右边的选题勾起了<strong style="color:#6ee7b7;">更多人的好奇心</strong>——不光有痛点的人会看，没有痛点的人也会被标题吸引进来。流量池先打开，再从里面筛选精准客户。</div>
+    </div>
+  </div>
+  <div class="slide-num">18 / 20</div>
+</div>
+
+<!-- SLIDE 19: SUMMARY -->
+<div class="slide slide-content">
+  <div class="content-wrap">
+    <div class="chapter-tag">课程总结</div>
+    <div class="h2">完整打法体系回顾</div>
+    <div class="two-col">
+      <div>
+        <div class="card" style="padding:18px 24px; margin-bottom:14px; border-color:rgba(124,58,237,0.3);">
+          <div style="color:#a78bfa; font-size:11px; letter-spacing:2px; margin-bottom:6px;">STEP 01</div>
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px;">选对平台</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.6);">视频号CPM更低、撬动自然流量更稳、用户停留时长是抖音2-4倍</div>
+        </div>
+        <div class="card" style="padding:18px 24px; margin-bottom:14px; border-color:rgba(6,182,212,0.3);">
+          <div style="color:#67e8f9; font-size:11px; letter-spacing:2px; margin-bottom:6px;">STEP 02</div>
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px;">明确流量策略</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.6);">大众赛道优先免费流量；垂类赛道用付费流量筛精准客户</div>
+        </div>
+        <div class="card" style="padding:18px 24px; border-color:rgba(16,185,129,0.3);">
+          <div style="color:#6ee7b7; font-size:11px; letter-spacing:2px; margin-bottom:6px;">STEP 03</div>
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px;">用5A模型诊断问题</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.6);">哪个环节卡住就解决哪个；不要用A4的期待评判A1的内容</div>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="padding:18px 24px; margin-bottom:14px; border-color:rgba(245,158,11,0.3);">
+          <div style="color:#fcd34d; font-size:11px; letter-spacing:2px; margin-bottom:6px;">STEP 04</div>
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px;">做A1曝光型内容</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.6);">选题开口要大、含用户身份标签关键词、先泛垂建模再垂直筛客</div>
+        </div>
+        <div class="card" style="padding:18px 24px; margin-bottom:14px; border-color:rgba(239,68,68,0.3);">
+          <div style="color:#fca5a5; font-size:11px; letter-spacing:2px; margin-bottom:6px;">STEP 05</div>
+          <div style="font-size:15px; font-weight:700; margin-bottom:6px;">做信任型内容</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.6);">时间跨度 + 证据链，置顶 + 付费推粉丝，把A1→A2</div>
+        </div>
+        <div class="card" style="padding:18px 24px; background:rgba(124,58,237,0.15); border-color:rgba(124,58,237,0.5);">
+          <div style="font-size:13px; color:#a78bfa; letter-spacing:1px; margin-bottom:8px; font-weight:700;">核心认知</div>
+          <div style="font-size:14px; color:rgba(255,255,255,0.85); line-height:1.7;">流量不是有限资源，<strong style="color:#a78bfa;">用户的注意力才是</strong>。谁能占据用户更长的注意力，谁就能获得更好的变现效果。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">19 / 20</div>
+</div>
+
+<!-- SLIDE 20: END -->
+<div class="slide slide-cover">
+  <div class="full-center">
+    <div style="font-size:60px; margin-bottom:24px;">🚀</div>
+    <div class="main-title" style="font-size:44px;">开始你的视频号投流之旅</div>
+    <div class="sub-title" style="margin-top:16px; font-size:17px;">后续内容：微信豆具体投放操作 · A2-A5人群转化策略 · 实操案例拆解</div>
+    <div style="margin-top:40px; display:flex; gap:16px; justify-content:center; flex-wrap:wrap;">
+      <div class="card card-purple" style="padding:16px 28px; text-align:center; min-width:150px;">
+        <div style="font-size:28px; font-weight:800; color:#a78bfa;">50元</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.5);">微信豆起投CPM</div>
+      </div>
+      <div class="card card-cyan" style="padding:16px 28px; text-align:center; min-width:150px;">
+        <div style="font-size:28px; font-weight:800; color:#67e8f9;">2-4×</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.5);">停留时长优势</div>
+      </div>
+      <div class="card card-green" style="padding:16px 28px; text-align:center; min-width:150px;">
+        <div style="font-size:28px; font-weight:800; color:#6ee7b7;">100%</div>
+        <div style="font-size:13px; color:rgba(255,255,255,0.5);">可撬动自然流量</div>
+      </div>
+    </div>
+    <div style="margin-top:24px; font-size:14px; color:rgba(255,255,255,0.3);">← → 键盘方向键 或 点击按钮翻页</div>
+  </div>
+  <div class="slide-num">20 / 20</div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="nav">
+  <button onclick="prevSlide()">← 上一页</button>
+  <span id="pageInfo" style="color:rgba(255,255,255,0.4); font-size:13px; align-self:center; min-width:60px; text-align:center;"></span>
+  <button onclick="nextSlide()">下一页 →</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function updateSlide() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    document.getElementById('progress').style.width = ((current + 1) / slides.length * 100) + '%';
+    document.getElementById('pageInfo').textContent = (current + 1) + ' / ' + slides.length;
+  }
+
+  function nextSlide() {
+    if (current < slides.length - 1) { current++; updateSlide(); }
+  }
+
+  function prevSlide() {
+    if (current > 0) { current--; updateSlide(); }
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') nextSlide();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prevSlide();
+  });
+
+  updateSlide();
+</script>
 </body>
 </html>
